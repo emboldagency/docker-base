@@ -75,7 +75,7 @@ RUN --mount=type=secret,id=github_token \
 	gh_latest_tag() { \
 		auth=""; \
 		[ -s /run/secrets/github_token ] && auth="Authorization: Bearer $(cat /run/secrets/github_token)"; \
-		curl -fsSL ${auth:+-H "$auth"} "https://api.github.com/repos/$1/releases/latest" | grep -Po '"tag_name": "\K[^"]*'; \
+		curl -fsSL ${auth:+-H "$auth"} "https://api.github.com/repos/$1/releases/latest" | grep -Po '"tag_name": *"\K[^"]*'; \
 	} \
 	&& apt-get update \
 	&& apt-get install -y --no-install-recommends \
